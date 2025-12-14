@@ -5,10 +5,15 @@ async function bootstrap() {
   try {
     const app = await NestFactory.create(AppModule);
     const PORT = process.env.PORT || 5000;
+
+    app.enableCors({
+      origin: 'http://localhost:3000',
+      credentials: true,
+    });
+
     await app.listen(PORT, () => {
       console.log(`Server is running on ${PORT}`);
     });
-    app.enableCors();
   } catch (error) {
     console.log('Failed to connect to the server', error);
   }
